@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="A curated storefront for independent Android apps, built by the makers behind them.">
+  <title>APK Market — Apps made by people</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f7fa;
+      --surface: #ffffff;
+      --ink: #172438;
+      --muted: #627086;
+      --line: #dfe5ec;
+      --blue: #2457e7;
+      --blue-dark: #173eaf;
+      --lime: #d6f36a;
+      --shadow: 0 18px 48px rgba(23, 36, 56, .09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.5; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; gap: 11px; align-items: center; font-size: 18px; font-weight: 780; letter-spacing: -.055em; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; color: white; background: var(--blue); font-size: 17px; letter-spacing: -.08em; }
+    .nav { display: flex; gap: 30px; align-items: center; color: var(--muted); font-size: 14px; }
+    .nav a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .button { border: 0; border-radius: 9px; padding: 11px 16px; font-weight: 690; transition: transform .16s ease, background .16s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: var(--blue); color: white; }
+    .button-primary:hover { background: var(--blue-dark); }
+    .button-quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .button-small { padding: 9px 12px; font-size: 13px; }
+    .cart-button { display: inline-flex; align-items: center; gap: 9px; }
+    .cart-count { min-width: 20px; height: 20px; border-radius: 99px; display: grid; place-items: center; padding: 0 5px; color: var(--ink); background: var(--lime); font-size: 11px; font-weight: 800; }
+    .hero { display: grid; grid-template-columns: 1.03fr .97fr; gap: 42px; align-items: center; padding: 55px 0 48px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; margin-bottom: 17px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    h1 { max-width: 600px; margin: 0; font-size: clamp(42px, 6vw, 69px); line-height: .99; letter-spacing: -.075em; font-weight: 760; }
+    .hero-copy { max-width: 475px; margin: 20px 0 25px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-note { display: flex; gap: 9px; align-items: center; margin-top: 21px; color: var(--muted); font-size: 12px; }
+    .hero-note span { color: var(--blue); font-weight: 800; }
+    .feature-card { min-height: 350px; padding: 19px; position: relative; overflow: hidden; border: 1px solid #dce5f4; border-radius: 17px; background: #e9eefb; }
+    .feature-topline { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    .feature-state { display: inline-flex; align-items: center; gap: 7px; }
+    .feature-state i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .feature-window { max-width: 360px; margin: 27px auto 0; padding: 17px; border: 1px solid rgba(23,36,56,.13); border-radius: 11px; background: var(--surface); box-shadow: var(--shadow); transform: rotate(-2deg); }
+    .window-bar { display: flex; gap: 5px; margin-bottom: 15px; }
+    .window-bar i { width: 6px; height: 6px; border-radius: 50%; background: #b7c2d3; }
+    .feature-app { display: flex; gap: 14px; align-items: center; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+    .app-icon { width: 53px; height: 53px; display: grid; place-items: center; flex: none; border-radius: 13px; background: var(--ink); color: var(--lime); font-size: 21px; font-weight: 800; letter-spacing: -.09em; }
+    .feature-app strong { display: block; font-size: 18px; letter-spacing: -.04em; }
+    .feature-app small { color: var(--muted); font-size: 12px; }
+    .feature-lines { display: grid; gap: 8px; padding-top: 15px; }
+    .feature-lines span { display: block; height: 7px; border-radius: 9px; background: #edf0f5; }
+    .feature-lines span:nth-child(1) { width: 85%; }
+    .feature-lines span:nth-child(2) { width: 63%; }
+    .feature-lines span:nth-child(3) { width: 73%; }
+    .feature-price { position: absolute; right: 24px; bottom: 22px; display: flex; gap: 9px; align-items: baseline; color: var(--ink); font-weight: 800; }
+    .feature-price strong { font-size: 23px; letter-spacing: -.05em; }
+    .feature-price span { color: var(--muted); font-size: 11px; }
+    .market-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 31px 0 18px; border-top: 1px solid var(--line); }
+    .section-label { margin: 0 0 5px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.055em; }
+    .market-controls { display: flex; gap: 10px; align-items: center; }
+    .search { width: 225px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; outline: 0; background: var(--surface); color: var(--ink); font-size: 13px; }
+    .search:focus, .field input:focus, .field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(36,87,231,.13); }
+    .filters { display: flex; gap: 8px; padding: 0 0 21px; overflow-x: auto; }
+    .filter-chip { flex: none; padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); background: transparent; font-size: 12px; font-weight: 660; }
+    .filter-chip[aria-pressed="true"] { border-color: var(--ink); color: white; background: var(--ink); }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; padding-bottom: 55px; }
+    .product { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: transform .18s ease, box-shadow .18s ease; }
+    .product:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .product-art { min-height: 142px; display: flex; flex-direction: column; justify-content: space-between; padding: 13px; color: white; background: var(--ink); }
+    .product-art.art-blue { color: white; background: var(--blue); }
+    .product-art.art-lime { color: var(--ink); background: var(--lime); }
+    .product-art.art-soft { color: var(--ink); background: #e7edf7; }
+    .art-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 740; letter-spacing: .1em; text-transform: uppercase; opacity: .83; }
+    .art-code { font-size: 29px; font-weight: 790; letter-spacing: -.09em; }
+    .art-code small { margin-left: 7px; font-size: 11px; font-weight: 600; letter-spacing: 0; opacity: .7; }
+    .product-info { padding: 14px; }
+    .product-category { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; }
+    .rating { color: var(--ink); font-weight: 730; }
+    .product h3 { margin: 9px 0 5px; font-size: 17px; letter-spacing: -.045em; }
+    .product-desc { min-height: 39px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .price { font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
+    .seller-note { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 52px; padding: 22px 24px; border-radius: 12px; background: var(--ink); color: white; }
+    .seller-note h2 { font-size: 22px; }
+    .seller-note p { margin: 6px 0 0; color: #c5cede; font-size: 13px; }
+    .seller-note .button { flex: none; background: var(--lime); color: var(--ink); }
+    footer { padding: 19px 0 31px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 5; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(23,36,56,.42); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(470px, 100%); max-height: min(90vh, 760px); overflow: auto; padding: 23px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 14px; margin-bottom: 16px; }
+    .modal-head h2 { font-size: 22px; }
+    .modal-copy { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .close { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); font-size: 19px; }
+    .field { display: grid; gap: 6px; margin-top: 13px; }
+    .field label { font-size: 12px; font-weight: 750; }
+    .field input, .field select { width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 8px; outline: 0; background: white; color: var(--ink); font-size: 13px; }
+    .field input[type="file"] { padding: 8px; }
+    .field small, .notice { color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .notice { margin: 14px 0; padding: 11px 12px; border: 1px solid #dbe4f8; border-radius: 9px; background: #f4f7ff; }
+    .modal-actions { display: flex; justify-content: end; gap: 9px; margin-top: 18px; }
+    .empty-state { grid-column: 1 / -1; padding: 38px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 8; max-width: min(390px, calc(100% - 40px)); padding: 12px 16px; border-radius: 9px; background: var(--ink); color: white; box-shadow: var(--shadow); font-size: 13px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 3px solid rgba(36,87,231,.45); outline-offset: 2px; }
+    @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero { gap: 25px; } }
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 28px, 500px); }
+      .topbar { height: 65px; }
+      .nav { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 39px 0 35px; }
+      h1 { font-size: clamp(42px, 13vw, 60px); }
+      .hero-copy { font-size: 15px; }
+      .feature-card { min-height: 295px; }
+      .feature-window { max-width: 310px; }
+      .market-head { align-items: start; flex-direction: column; }
+      .market-controls { width: 100%; }
+      .search { width: 100%; }
+      .product-grid { gap: 10px; }
+      .product-art { min-height: 112px; }
+      .product-info { padding: 11px; }
+      .product h3 { font-size: 15px; }
+      .product-desc { font-size: 11px; }
+      .seller-note { align-items: start; flex-direction: column; padding: 20px; }
+      footer { flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="APK Market home"><span class="brand-mark" aria-hidden="true">A</span> apk market</a>
+    <nav class="nav" aria-label="Main navigation"><a href="#apps">Browse apps</a><a href="#creators">For creators</a></nav>
+    <div class="nav-actions"><button class="button button-quiet button-small cart-button" id="cartOpen" aria-label="Open cart">Cart <span class="cart-count" id="cartCount">0</span></button></div>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Independent Android software</div>
+        <h1 id="hero-title">Good apps.<br>Fair prices.</h1>
+        <p class="hero-copy">A small marketplace for useful Android apps, made by independent creators. Buy directly, support the maker, and keep your toolkit yours.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#apps">Explore the apps <span aria-hidden="true">→</span></a><button class="button button-quiet" id="heroSell">List your app</button></div>
+        <div class="hero-note"><span aria-hidden="true">●</span> Independent makers · transparent one-time prices</div>
+      </div>
+      <div class="feature-card" aria-label="Featured app preview">
+        <div class="feature-topline"><span>Maker spotlight</span><span class="feature-state"><i></i> This week</span></div>
+        <div class="feature-window">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="feature-app"><div class="app-icon" aria-hidden="true">ON</div><div><strong>Orbit Notes</strong><small>A calmer place for quick thoughts</small></div></div>
+          <div class="feature-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="feature-price"><strong>$2.99</strong><span>one-time purchase</span></div>
+      </div>
+    </section>
+    <section id="apps" aria-labelledby="apps-title">
+      <div class="market-head">
+        <div><p class="section-label">The marketplace</p><h2 id="apps-title">Useful little apps</h2></div>
+        <div class="market-controls"><label class="sr-only" for="search">Search apps</label><input class="search" id="search" type="search" placeholder="Search the collection" autocomplete="off"></div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter apps by category">
+        <button class="filter-chip" aria-pressed="true" data-filter="All">All apps</button><button class="filter-chip" aria-pressed="false" data-filter="Productivity">Productivity</button><button class="filter-chip" aria-pressed="false" data-filter="Creative">Creative</button><button class="filter-chip" aria-pressed="false" data-filter="Tools">Tools</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+    <section id="creators" class="seller-note" aria-labelledby="seller-title">
+      <div><h2 id="seller-title">Made something worth sharing?</h2><p>Bring your own Android app to a marketplace built for independent makers.</p></div>
+      <button class="button" id="sellButton">Create a listing <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+  <footer class="shell"><span>© 2026 APK Market · A concept storefront</span><span>Only distribute software you own or are authorized to sell.</span></footer>
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalCopy">
+      <div class="modal-head"><div><h2 id="modalTitle">Your cart</h2><p class="modal-copy" id="modalCopy"></p></div><button class="close" id="modalClose" aria-label="Close dialog">×</button></div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const products = [
+      { id: 'orbit-notes', name: 'Orbit Notes', category: 'Productivity', maker: 'Northstar Studio', description: 'Quick capture, tidy lists, and a little room to think.', price: 2.99, icon: 'ON', rating: '4.9', art: '' },
+      { id: 'pixel-foundry', name: 'Pixel Foundry', category: 'Creative', maker: 'Mira Chen', description: 'A pocket-sized pixel editor for ideas on the go.', price: 4.50, icon: 'PF', rating: '4.8', art: 'art-blue' },
+      { id: 'field-kit', name: 'Field Kit', category: 'Tools', maker: 'Common Works', description: 'Handy everyday converters, timers, and quick tools.', price: 1.99, icon: 'FK', rating: '4.9', art: 'art-lime' },
+      { id: 'quiet-hours', name: 'Quiet Hours', category: 'Productivity', maker: 'Studio Koto', description: 'Make focused time feel simple and interruption-free.', price: 3.25, icon: 'QH', rating: '4.7', art: 'art-soft' }
+    ];
+    let selectedCategory = 'All';
+    let cart = [];
+    let draftProducts = [];
+    const grid = document.getElementById('productGrid');
+    const count = document.getElementById('cartCount');
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCopy = document.getElementById('modalCopy');
+    const modalBody = document.getElementById('modalBody');
+    const toastEl = document.getElementById('toast');
+
+    function allProducts() { return [...products, ...draftProducts]; }
+    function money(value) { return `$${Number(value).toFixed(2)}`; }
+    function renderProducts() {
+      const query = document.getElementById('search').value.trim().toLowerCase();
+      const visible = allProducts().filter((item) => (selectedCategory === 'All' || item.category === selectedCategory) && `${item.name} ${item.description} ${item.maker} ${item.category}`.toLowerCase().includes(query));
+      grid.innerHTML = visible.length ? visible.map((item) => `
+        <article class="product">
+          <div class="product-art ${item.art || ''}"><div class="art-meta"><span>${escapeHTML(item.category)}</span><span>ANDROID · APK</span></div><div class="art-code">${escapeHTML(item.icon)}<small>build 1.0</small></div></div>
+          <div class="product-info"><div class="product-category"><span>${escapeHTML(item.maker)}</span><span class="rating" aria-label="Rated ${escapeHTML(item.rating || 'New')} out of 5">${item.rating ? `★ ${escapeHTML(item.rating)}` : 'New'}</span></div><h3>${escapeHTML(item.name)}</h3><p class="product-desc">${escapeHTML(item.description)}</p><div class="product-foot"><span class="price">${money(item.price)}</span><button class="button button-primary button-small" data-add="${escapeHTML(item.id)}">Add to cart</button></div></div>
+        </article>`).join('') : '<div class="empty-state">No apps found. Try a different search or category.</div>';
+      grid.querySelectorAll('[data-add]').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.add)));
+    }
+    function escapeHTML(value) { return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]); }
+    function announce(message) { toastEl.textContent = message; toastEl.classList.add('show'); window.setTimeout(() => toastEl.classList.remove('show'), 2500); }
+    function addToCart(id) {
+      const item = allProducts().find((product) => product.id === id);
+      if (!item) return;
+      if (!cart.some((entry) => entry.id === id)) cart.push(item);
+      count.textContent = cart.length;
+      announce(`${item.name} added to your cart`);
+    }
+    function openModal(title, copy, body) {
+      modalTitle.textContent = title;
+      modalCopy.textContent = copy;
+      modalBody.innerHTML = body;
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.getElementById('modalClose').focus();
+    }
+    function closeModal() { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); }
+    function showCart() {
+      const items = cart.map((item) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)"><span>${escapeHTML(item.name)}</span><strong>${money(item.price)}</strong></div>`).join('');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      openModal('Your cart', cart.length ? `${cart.length} app${cart.length === 1 ? '' : 's'} · ${money(total)} total` : 'Your cart is empty so far.', cart.length ? `${items}<div class="notice">Demo storefront: checkout is not connected, so no payment will be taken and no download will be issued.</div><button class="button button-primary" style="width:100%" id="checkoutButton">Continue to checkout</button>` : '<div class="empty-state">Find something useful in the collection and add it here.</div>');
+      document.getElementById('checkoutButton')?.addEventListener('click', () => {
+        openModal('Checkout is not connected', 'This preview does not process payments.', '<div class="notice">A payment provider and server-side order verification are required before a real purchase or APK download can be offered.</div><div class="modal-actions"><button class="button button-primary" id="checkoutDone">Got it</button></div>');
+        document.getElementById('checkoutDone')?.addEventListener('click', closeModal);
+      });
+    }
+    function showSellerForm() {
+      openModal('Create a listing', 'Add your app details to preview how a creator listing looks.', `<form id="listingForm"><div class="notice">Preview only: this demo does not upload or publish APK files. Your draft disappears when the page reloads.</div><div class="field"><label for="appName">App name</label><input id="appName" name="appName" required maxlength="42" placeholder="e.g. Trail Notes"></div><div class="field"><label for="appDescription">Short description</label><input id="appDescription" name="appDescription" required maxlength="90" placeholder="What does your app help people do?"></div><div class="field"><label for="appCategory">Category</label><select id="appCategory" name="appCategory"><option>Productivity</option><option>Creative</option><option>Tools</option></select></div><div class="field"><label for="appPrice">Price (USD)</label><input id="appPrice" name="appPrice" type="number" min="0.50" max="99" step="0.01" required placeholder="2.99"></div><div class="field"><label for="appFile">APK file (preview selection only)</label><input id="appFile" name="appFile" type="file" accept=".apk,application/vnd.android.package-archive"><small>The selected file stays in your browser and is not uploaded.</small></div><div class="modal-actions"><button class="button button-quiet" type="button" id="cancelListing">Cancel</button><button class="button button-primary" type="submit">Preview listing</button></div></form>`);
+      document.getElementById('cancelListing').addEventListener('click', closeModal);
+      document.getElementById('listingForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const file = form.get('appFile');
+        if (file instanceof File && file.size > 0 && !file.name.toLowerCase().endsWith('.apk')) { announce('Choose a file with the .apk extension.'); return; }
+        const name = String(form.get('appName')).trim();
+        const initials = name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+        draftProducts.unshift({ id: `draft-${Date.now()}`, name, category: String(form.get('appCategory')), maker: 'Your draft', description: String(form.get('appDescription')).trim(), price: Number(form.get('appPrice')), icon: initials || 'APK', rating: '', art: 'art-soft' });
+        closeModal(); renderProducts(); document.getElementById('apps').scrollIntoView({ behavior: 'smooth' }); announce('Draft added to this page preview only.');
+      });
+    }
+    document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => {
+      selectedCategory = button.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach((chip) => chip.setAttribute('aria-pressed', String(chip === button)));
+      renderProducts();
+    }));
+    document.getElementById('search').addEventListener('input', renderProducts);
+    document.getElementById('cartOpen').addEventListener('click', showCart);
+    document.getElementById('heroSell').addEventListener('click', showSellerForm);
+    document.getElementById('sellButton').addEventListener('click', showSellerForm);
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (event) => { if (event.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeModal(); });
+    renderProducts();
+  </script>
+</body>
+</html>
